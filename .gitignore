@@ -1,18 +1,2 @@
 # Terraform
-.terraform/
-*.tfstate
-*.tfstate.*
-*.tfplan
-crash.log
-crash.*.log
-
-# Variable files
-*.tfvars
-*.tfvars.json
-
-# Credentials and secrets
-.env
-.env.*
-*.pem
-*.key
-credentials
+.terraform

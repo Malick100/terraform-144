@@ -1,6 +1,6 @@
 # Create a private S3 bucket to store the static frontend assets
 resource "aws_s3_bucket" "frontend_bucket" {
-  bucket = "terraform.figos.online"
+  bucket = "terraform.abdou.online"
 }
 # Block all public network access to the S3 bucket
 resource "aws_s3_bucket_public_access_block" "frontend_bucket_block" {
@@ -22,15 +22,15 @@ resource "aws_cloudfront_origin_access_control" "frontend_oac" {
 resource "aws_cloudfront_distribution" "frontend_cdn" {
   enabled             = true
   default_root_object = "index.html"
-  aliases             = ["terraformm.figos.online"]
+  aliases             = ["terraformm.abdou.online"]
   origin {
-    origin_id                = "S3-terraformm.figos.online"
+    origin_id                = "S3-terraformm.abdou.online"
     domain_name              = aws_s3_bucket.frontend_bucket.bucket_regional_domain_name
     origin_access_control_id = aws_cloudfront_origin_access_control.frontend_oac.id
   }
   # Configure default request routing and caching behavior
   default_cache_behavior {
-    target_origin_id       = "S3-terraformm.figos.online"
+    target_origin_id       = "S3-terraformm.abdou.online"
     allowed_methods        = ["GET", "HEAD"]
     cached_methods         = ["GET", "HEAD"]
     viewer_protocol_policy = "redirect-to-https"
@@ -55,7 +55,7 @@ resource "aws_s3_bucket_policy" "frontend_bucket_policy" {
 # Create a DNS Alias record in Route53 pointing your subdomain to CloudFront
 resource "aws_route53_record" "frontend_dns" {
   zone_id = data.aws_route53_zone.primary.zone_id
-  name    = "terraformm.figos.online"
+  name    = "terraformm.abdou.online"
   type    = "A"
   alias {
     name                   = aws_cloudfront_distribution.frontend_cdn.domain_name

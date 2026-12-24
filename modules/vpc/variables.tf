@@ -3,6 +3,9 @@ variable "vpc_cidr_block" {
 }
 
 variable "vpc_tenancy" {
-  default = "default"
+  default = "default" 
 }
-variable "vpc_name" {}
+
+variable "vpc_name" {
+  
+}

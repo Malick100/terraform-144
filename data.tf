@@ -1,15 +1,15 @@
 data "aws_route53_zone" "selected" {
-  name         = "figos.online"
+  name         = "abdou.online"
   private_zone = false
 }
 # Lookup the existing Route53 hosted zone for your domain
 data "aws_route53_zone" "primary" {
-  name         = "figos.online"
+  name         = "abdou.online"
   private_zone = false
 }
 # Lookup the existing wildcard ACM certificate in us-east-1
 data "aws_acm_certificate" "wildcard" {
-  domain      = "*.figos.online"
+  domain      = "*.abdou.online"
   statuses    = ["ISSUED"]
   most_recent = true
 }
